@@ -1,0 +1,196 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                    RED TEAM CLI BOOTCAMP - STUDENT INSTRUCTIONS                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+📋 OVERVIEW:
+Welcome to the Red Team CLI Bootcamp! This exercise will teach you essential
+Linux command line skills for offensive security operations. You'll practice
+commands used in real-world red team engagements while solving challenges.
+
+🎯 LEARNING OBJECTIVES:
+• Master Linux file navigation and manipulation
+• Learn text processing with grep, awk, sed, and cut
+• Practice extracting and analyzing data from various formats
+• Understand basic network reconnaissance techniques
+• Learn about common red team tools and methodologies
+
+📁 LAB STRUCTURE:
+Your lab directory contains:
+• targets/     - Target systems information
+• loot/        - Captured data and credentials  
+• tools/       - Custom scripts and tools
+• scans/       - Network and vulnerability scan results
+• exploits/    - Proof-of-concept exploit code
+• pivoting/    - Pivot configuration examples
+• obfuscation/ - Payload obfuscation techniques
+• temp/        - Your working directory
+
+🚀 GETTING STARTED:
+
+1. FIRST COMMANDS - NAVIGATION
+   Open a terminal and navigate to your lab directory:
+   
+   cd /path/to/your/lab
+   ls -la
+   pwd
+
+2. EXPLORE THE STRUCTURE:
+   Look at what's in each directory:
+   
+   ls targets/
+   ls loot/
+   ls scans/
+
+3. VIEW FILE CONTENTS:
+   Use these commands to examine files:
+   
+   cat filename          # Display entire file
+   less filename         # Page through file (press 'q' to quit)
+   head filename         # Show first 10 lines
+   tail filename         # Show last 10 lines
+   wc -l filename        # Count lines in file
+
+🔍 EXERCISE 1: BASIC FILE OPERATIONS
+
+Task 1: List all files in the targets directory with details
+Command: ls -la targets/
+
+Task 2: Count how many target IPs are in network_targets.txt
+Command: wc -l targets/network_targets.txt
+
+Task 3: View only the first 5 lines of services.txt
+Command: head -5 targets/services.txt
+
+Task 4: Check the file type of port_scanner.sh
+Command: file tools/port_scanner.sh
+
+📊 EXERCISE 2: TEXT PROCESSING WITH GREP
+
+Task 1: Find all lines containing "HTTP" in services.txt
+Command: grep "HTTP" targets/services.txt
+
+Task 2: Find all lines with port 443 in services.txt (case insensitive)
+Command: grep -i "443" targets/services.txt
+
+Task 3: Search for "SQL" in the entire scans directory
+Command: grep -r "SQL" scans/
+
+Task 4: Find lines that DO NOT contain comments (starting with #) in network_targets.txt
+Command: grep -v "^#" targets/network_targets.txt
+
+🔧 EXERCISE 3: DATA EXTRACTION WITH CUT AND AWK
+
+Task 1: Extract only IP addresses from services.txt
+Hint: IP addresses are before the colon
+Command: cut -d: -f1 targets/services.txt
+
+Task 2: Extract only port numbers from services.txt
+Command: cut -d: -f2 targets/services.txt | cut -d' ' -f1
+
+Task 3: Using awk, print the second column (service name) from vuln_scan.csv
+Command: awk -F',' '{print $3}' scans/vuln_scan.csv
+
+Task 4: Extract unique IPs from all scan files
+Command: grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' scans/* | sort -u
+
+💾 EXERCISE 4: FILE MANIPULATION
+
+Task 1: Create a combined list of all usernames and passwords
+Command: cat targets/usernames.txt targets/passwords.txt > temp/combined_creds.txt
+
+Task 2: Sort the combined list and remove duplicates
+Command: sort temp/combined_creds.txt | uniq > temp/unique_creds.txt
+
+Task 3: Count how many unique credentials you have
+Command: wc -l temp/unique_creds.txt
+
+Task 4: Create a backup of the loot directory
+Command: tar -czf temp/loot_backup.tar.gz loot/
+
+🎯 EXERCISE 5: CTF CHALLENGE
+
+Now complete the CTF challenge! The questions are in ctf_challenge.txt.
+Use all the commands you've learned to find the answers.
+
+FLAG 1: Find the IP address of the Domain Controller
+Hint: Look in network_targets.txt
+
+FLAG 2: What service is running on port 8080 of 10.10.1.20?
+Hint: Check services.txt or nmap_initial.txt
+
+FLAG 3: What is the CVSS score for CVE-2019-0708?
+Hint: Look in vuln_scan.csv
+
+FLAG 4: What is the NTLM hash for the webadmin user?
+Hint: Check hashes.txt in loot directory
+
+FLAG 5: What is the first password in the password list?
+Hint: Check targets/passwords.txt
+
+FLAG 6: What is the AWS Access Key ID found in the loot?
+Hint: Look in api_keys.txt
+
+FLAG 7: What network is the Jump Host in?
+Hint: Check network_info.txt
+
+FLAG 8: What is the command for a bash reverse shell?
+Hint: Look in exploits/reverse_shells/
+
+FLAG 9: What port is MySQL running on?
+Hint: Check scans/nmap_initial.txt
+
+FLAG 10: What is the domain name in the network info?
+Hint: Check network_info.txt
+
+BONUS: Create a combined target list of all unique IPs from all files.
+
+🛠️ EXERCISE 6: ADVANCED OPERATIONS
+
+Task 1: Extract all CVEs with CVSS score above 8.0
+Command: awk -F',' '$5 > 8.0 {print $4}' scans/vuln_scan.csv
+
+Task 2: Create a script to scan the first 100 ports of localhost
+Command: Edit the port_scanner.sh tool or create your own
+
+Task 3: Base64 encode a simple message
+Command: echo "Red Team Training" | base64
+
+Task 4: Decode a base64 string
+Command: echo "UmVkIFRlYW0gVHJhaW5pbmcK" | base64 -d
+
+📖 EXERCISE 7: DOCUMENTATION
+
+Task 1: Create a report.txt file with your findings
+Include:
+• Total number of targets found
+• Services discovered
+• Critical vulnerabilities (CVSS > 8.0)
+• Credentials harvested
+
+Task 2: Document your methodology
+Write how you approached each challenge and which commands were most useful.
+
+✅ COMPLETION CHECKLIST:
+
+[ ] Completed all exercises 1-4
+[ ] Found all 10 CTF flags
+[ ] Completed the bonus challenge
+[ ] Created a comprehensive report
+[ ] Reviewed the command cheat sheet
+[ ] Explored all directory structures
+
+💡 TIPS:
+• Use 'man command' to view manual pages for any command
+• Tab completion saves time - type partial command and press Tab
+• Command history: Use up/down arrows or 'history' command
+• Redirect output: Use > to save to file, >> to append
+• Pipe commands: Use | to chain commands together
+
+📚 ADDITIONAL RESOURCES:
+• Command cheat sheet is in command_cheat_sheet.txt
+• Try the commands on your own Kali system
+• Practice makes perfect - repeat exercises until comfortable
+
+🏁 FINAL STEP:
+When complete, show your report and flags to your instructor.
+Congratulations on completing Red Team CLI Bootcamp Tier 1!
